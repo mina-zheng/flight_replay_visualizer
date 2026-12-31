@@ -21,7 +21,15 @@ class DataParser {
     public:
         bool open(const std::string& filepath);
 
+        bool readHelper(uint8_t& byte);
+        
+        bool findSync(); // Finds packet header
+
         bool readNext(LogMessage& message);
+
+        bool parseFormat();
+
+        bool decode(const MessageFormat& format, LogMessage& message);
 
         void reset();
     
